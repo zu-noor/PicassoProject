@@ -6,7 +6,7 @@ package picasso.parser.tokens.functions;
 /**
  *
  * @author Anh Nhu
- * Represents abstract function token
+ * Represents absolute function token
  */
 public class AbsToken extends FunctionToken {
 
@@ -14,7 +14,7 @@ public class AbsToken extends FunctionToken {
 	 * 
 	 */
 	public AbsToken() {
-		super("Abstract Function Token");
+		super("Absolute Function Token");
 	}
 
 }
