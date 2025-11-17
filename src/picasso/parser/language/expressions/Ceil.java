@@ -31,7 +31,7 @@ public class Ceil extends UnaryFunction {
 		RGBColor result = param.evaluate(x, y);
 		double red = Math.ceil(result.getRed());
 		double green = Math.ceil(result.getGreen());
-		double blue = Math.floor(result.getBlue());
+		double blue = Math.ceil(result.getBlue());
 
 		return new RGBColor(red, green, blue);
 	}
