@@ -17,7 +17,7 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
-	private String expression;
+	public static String expression;
 	
     /**
      * Allow other commands (like Input) to change which expression is evaluated.

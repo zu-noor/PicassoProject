@@ -34,8 +34,6 @@ public class Input implements Command<Pixmap> {
             // set the expression in the Evaluator
             evaluator.setExpression(expr.trim());
 
-            // evaluate using this new expression
-            evaluator.execute(target);
         }
         // if expr is null or blank, do nothing
     }
