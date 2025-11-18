@@ -17,6 +17,19 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
+	private String expression;
+	
+    /**
+     * Allow other commands (like Input) to change which expression is evaluated.
+     *
+     * @param newExpression the new expression string; ignored if null/blank
+     */
+    public void setExpression(String newExpression) {
+        if (newExpression != null && !newExpression.trim().isEmpty()) {
+            this.expression = newExpression.trim();
+        }
+    }
+	
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -53,11 +66,12 @@ public class Evaluator implements Command<Pixmap> {
 		// generate expression trees from strings, or you can create expression
 		// objects directly (as in the commented statement below).
 
-		String test = "floor(y)";
+		String expr = expression;
+		//String test = "floor(y)";
 		//String test = "x + y";
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		return expTreeGen.makeExpression(test);
+		return expTreeGen.makeExpression(expr);
 
 		// return new Multiply( new X(), new Y() );
 	}
