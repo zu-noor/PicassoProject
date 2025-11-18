@@ -16,8 +16,9 @@ import picasso.parser.tokens.TokenFactory;
  * 
  * @author Robert C. Duvall
  * @author Sara Sprenkle
+ * @author Anh Nhu
  */
-public class implements SemanticAnalyzerInterface {
+public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 
 	private Map<Class<?>, SemanticAnalyzerInterface> tokenToSemAnalyzer;
 	private static SemanticAnalyzer ourInstance;
