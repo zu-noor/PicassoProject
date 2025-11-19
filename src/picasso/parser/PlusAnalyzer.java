@@ -4,12 +4,12 @@ import java.util.Stack;
 
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.tokens.Token;
+import picasso.parser.language.expressions.operations.*;
 
 /**
  * Handles parsing the plus or "addition function".
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
+ * @author Samuel Wizda
  * 
  */
 public class PlusAnalyzer implements SemanticAnalyzerInterface {
@@ -20,7 +20,11 @@ public class PlusAnalyzer implements SemanticAnalyzerInterface {
 		// the parameters are the next tokens on the stack.
 		// But, they need to be processed
 		// TODO: Need to finish.
-		return null;
+		ExpressionTreeNode rightNode = SemanticAnalyzer.getInstance().generateExpressionTree(
+				tokens);
+		ExpressionTreeNode leftNode = SemanticAnalyzer.getInstance().generateExpressionTree(
+				tokens);
+		return new Addition(leftNode, rightNode);
 	}
 
 }
