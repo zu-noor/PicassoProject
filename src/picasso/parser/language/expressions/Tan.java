@@ -1,7 +1,6 @@
 package picasso.parser.language.expressions;
 
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.RGBColor;
 
 /**
  * Represents the Tangent function in the Picasso language.
