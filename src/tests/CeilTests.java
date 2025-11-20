@@ -58,6 +58,7 @@ class CeilTests {
 		assertEquals(new RGBColor(1, 1, 1), myTree.evaluate(.4, -1));
 		assertEquals(new RGBColor(1, 1, 1), myTree.evaluate(.999, -1));
 		assertEquals(new RGBColor(0, 0, 0), myTree.evaluate(-.7, -1));
+		assertEquals(new RGBColor(1, 1, 1), myTree.evaluate(1.5, 0));
 
 		for (int i = -1; i <= 1; i++) {
 			assertEquals(new RGBColor(i, i, i), myTree.evaluate(i, -i));
