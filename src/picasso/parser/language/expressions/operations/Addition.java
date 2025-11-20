@@ -7,7 +7,8 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.RGBColor;
 
 /**
- * 
+ * represents addition in picasso language, returning the sum of the expression tree's left and right nodes,
+ * or the respective tokens within the stack
  * @author Samuel Wizda
  */
 public class Addition extends ExpressionTreeNode {
@@ -15,11 +16,23 @@ public class Addition extends ExpressionTreeNode {
 	private ExpressionTreeNode leftNode;
 	private ExpressionTreeNode rightNode;
 
+	/**
+	 * constructor for Addition class
+	 * @param leftNode
+	 * @param rightNode
+	 */
 	public Addition(ExpressionTreeNode leftNode, ExpressionTreeNode rightNode) {
 		this.leftNode = leftNode;
 		this.rightNode = rightNode;
 	}
 	
+	/**
+	 * evaluates red green and blue values upon a given coordinate within Frame
+	 * @param x
+	 * @param y
+	 * @return
+	 * @see picasso.parser.language.ExpressionTreeNode#evaluate(double, double)
+	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
 		//in the future, have this as a call in an intermediate child class called "OperationTreeNode"\
@@ -32,6 +45,29 @@ public class Addition extends ExpressionTreeNode {
 
 		return new RGBColor(red, green, blue);
 	}
-	//TODO: add toString, equals for JUnit testing for week one
+	
+	/**
+	 * equals to use for testing purposes
+	 * @param o
+	 * @return
+	 * @see java.lang.Object#equals(java.lang.Object)
+	 */
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) return true;
+        if (!(o instanceof Addition)) return false;
+        Addition other = (Addition) o;
+        return this.leftNode.equals(other.leftNode) && this.rightNode.equals(other.rightNode);
+    }
+
+    /**
+     * toString for testing purposes
+     * @return
+     * @see java.lang.Object#toString()
+     */
+    @Override
+    public String toString() {
+        return this.leftNode.toString() + " + " + this.rightNode.toString();
+    }
 }
 

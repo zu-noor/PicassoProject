@@ -1,6 +1,5 @@
 package picasso.parser.tokens.functions;
 
-import picasso.parser.tokens.FunctionToken;
 
 /**
  * Represents the tangent function token.
