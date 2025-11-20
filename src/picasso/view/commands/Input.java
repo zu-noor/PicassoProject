@@ -4,6 +4,8 @@ import javax.swing.JOptionPane;
 
 import picasso.model.Pixmap;
 import picasso.util.Command;
+import picasso.parser.ParseException;
+import picasso.parser.ExpressionTreeGenerator;
 
 /**
  * Command that prompts the user for an expression and uses the Evaluator
@@ -41,11 +43,22 @@ public class Input implements Command<Pixmap> {
         // ENTER key evaluates immediately
         field.addActionListener(e -> {
             String expr = field.getText().trim();
-            if (!expr.isEmpty()) {
-                evaluator.setExpression(expr);
-                evaluator.execute(target);
+            if (expr.isEmpty()) {
+                dialog.dispose();
+                return;
             }
-            dialog.dispose();
+            try {
+                evaluator.setExpression(expr);
+                evaluator.execute(target);      // throws ParseException if invalid
+                dialog.dispose();
+            } catch (ParseException pe) {
+                // invalid expression
+                JOptionPane.showMessageDialog(dialog,"Invalid expression!","Parse Error",JOptionPane.ERROR_MESSAGE);
+                // dialog stays open so user can fix expression
+            } catch (RuntimeException ex) {
+                // any other unexpected runtime errors
+                JOptionPane.showMessageDialog(dialog,"Error while evaluating expression.","Evaluation Error",JOptionPane.ERROR_MESSAGE);
+            }
         });
 
         dialog.setVisible(true);
@@ -55,7 +68,17 @@ public class Input implements Command<Pixmap> {
         if (result != null && result.equals(JOptionPane.OK_OPTION)) {
             String expr = field.getText().trim();
             if (!expr.isEmpty()) {
-                evaluator.setExpression(expr);   // only set, no evaluate
+            	try {
+                    // try parsing the expression
+                    ExpressionTreeGenerator gen = new ExpressionTreeGenerator();
+                    gen.makeExpression(expr);  // throws ParseException if invalid
+
+                    // set valid expression in Evaluator
+                    evaluator.setExpression(expr);
+
+                } catch (ParseException pe) {
+                    JOptionPane.showMessageDialog(dialog,"Invalid expression!","Parse Error",JOptionPane.ERROR_MESSAGE);
+                }
             }
         }
 

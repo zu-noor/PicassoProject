@@ -72,9 +72,25 @@ public class SinTests {
 		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
 		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
 
-		// x = -1, y=0.75
+		// x = -1, y = 0.75
 		testVal = -1.0;
 		result = myTree.evaluate(testVal, 0.75);
+		expected = Math.sin(testVal);
+		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
+		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
+		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
+		
+		// x = 1.5, y = 0
+		testVal = 1.5;
+		result = myTree.evaluate(testVal, 0);
+		expected = Math.sin(testVal);
+		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
+		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
+		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
+		
+		// x = -1.7, y = 0
+		testVal = -1.7;
+		result = myTree.evaluate(testVal, 0);
 		expected = Math.sin(testVal);
 		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
 		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
