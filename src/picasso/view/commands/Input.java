@@ -8,15 +8,17 @@ import picasso.util.Command;
 /**
  * Command that prompts the user for an expression and uses the Evaluator
  * to evaluate it on the canvas.
+ * 
+ * @author Zuhaira Noor
  */
 public class Input implements Command<Pixmap> {
 
     private final Evaluator evaluator;
 
     /**
-     * Construct an Input command that will configure the given Evaluator.
+     * Constructs an Input command that will configure the Evaluator.
      *
-     * @param evaluator the Evaluator that should use the user's expression
+     * @param evaluator the Evaluator that uses the user's expression
      */
     public Input(Evaluator evaluator) {
         this.evaluator = evaluator;
@@ -24,17 +26,40 @@ public class Input implements Command<Pixmap> {
 
     @Override
     public void execute(Pixmap target) {
-        String expr = JOptionPane.showInputDialog(
-                null,
-                "Enter an expression to evaluate:",
-                "Input Expression",
-                JOptionPane.PLAIN_MESSAGE);
 
-        if (expr != null && !expr.trim().isEmpty()) {
-            // set the expression in the Evaluator
-            evaluator.setExpression(expr.trim());
+        javax.swing.JTextField field = new javax.swing.JTextField(20);
 
+        // Create pane so we can control buttons & behavior
+        JOptionPane pane = new JOptionPane(
+                new Object[] { "Enter an expression to evaluate:", field },
+                JOptionPane.PLAIN_MESSAGE,
+                JOptionPane.OK_CANCEL_OPTION,
+                null,null,null);
+
+        javax.swing.JDialog dialog = pane.createDialog(null, "Input Expression");
+
+        // ENTER key evaluates immediately
+        field.addActionListener(e -> {
+            String expr = field.getText().trim();
+            if (!expr.isEmpty()) {
+                evaluator.setExpression(expr);
+                evaluator.execute(target);
+            }
+            dialog.dispose();
+        });
+
+        dialog.setVisible(true);
+
+        // If user clicks OK button, it sets expression in Evaluator
+        Object result = pane.getValue();
+        if (result != null && result.equals(JOptionPane.OK_OPTION)) {
+            String expr = field.getText().trim();
+            if (!expr.isEmpty()) {
+                evaluator.setExpression(expr);   // only set, no evaluate
+            }
         }
-        // if expr is null or blank, do nothing
+
+        // do nothing if canceled or dialog box closed
     }
+
 }
