@@ -7,7 +7,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.RGBColor;
 
 /**
- * represents multiplication in picasso language, returning the sum of the expression tree's left and right nodes,
+ * represents multiplication in picasso language, returning the product of the expression tree's left and right nodes,
  * or the respective tokens within the stack
  * @author Samuel Wizda
  */
