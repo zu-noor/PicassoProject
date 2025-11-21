@@ -26,7 +26,7 @@ public class Evaluator implements Command<Pixmap> {
      */
     public void setExpression(String newExpression) {
         if (newExpression != null && !newExpression.trim().isEmpty()) {
-            this.expression = newExpression.trim();
+            Evaluator.expression = newExpression.trim();
         }
     }
 	
@@ -60,6 +60,7 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * 
 	 * A place holder for a more interesting way to build the expression.
+	 * 
 	 */
 	private ExpressionTreeNode createExpression() {
 		// Note, when you're testing, you can use the ExpressionTreeGenerator to
