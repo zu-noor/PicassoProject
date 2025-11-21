@@ -55,7 +55,7 @@ public class Multiplication extends ExpressionTreeNode {
      */
     @Override
     public String toString() {
-        return this.leftNode.toString() + " + " + this.rightNode.toString();
+        return this.leftNode.toString() + " * " + this.rightNode.toString();
     }
 }
 

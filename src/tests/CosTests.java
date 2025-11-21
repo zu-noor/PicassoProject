@@ -97,7 +97,7 @@ public class CosTests {
     	assertEquals(cos, cosSame);
     }
     @Test
-    public void testEquals() {
+    public void testEqualsDifferent() {
         ExpressionTreeNode cosDifferent = new Cos(new X());
         assertNotEquals(cos, cosDifferent);
     }
