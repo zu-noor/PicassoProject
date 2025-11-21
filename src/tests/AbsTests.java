@@ -20,10 +20,12 @@ import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
+import picasso.parser.language.expressions.operations.Addition;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
+import picasso.parser.tokens.functions.AbsToken;
 import picasso.parser.tokens.functions.FloorToken;
 
 /**
