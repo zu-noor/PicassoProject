@@ -12,7 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
-import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Abs;
@@ -26,7 +25,6 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.AbsToken;
-import picasso.parser.tokens.functions.FloorToken;
 
 /**
 /**
