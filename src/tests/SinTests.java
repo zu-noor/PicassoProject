@@ -34,8 +34,6 @@ public class SinTests {
 	private Tokenizer tokenizer;
 	private Sin myTree;
 
-	private static final double ERROR_TOLERANCE = 1e-7;
-
 	/**
 	 * Just need to get the expression tree generator once.
 	 */
@@ -59,42 +57,27 @@ public class SinTests {
 	public void testBasicSinEvaluation() {
 
 		// x = 0, y = 1 --> sin(0) = 0
-		RGBColor result = myTree.evaluate(0, 1);
-		assertEquals(0.0, result.getRed(), ERROR_TOLERANCE);
-		assertEquals(0.0, result.getGreen(), ERROR_TOLERANCE);
-		assertEquals(0.0, result.getBlue(), ERROR_TOLERANCE);
+		assertEquals(new RGBColor(0,0,0), myTree.evaluate(0, 1));
 
 		// x = 1, y = 0
 		double testVal = 1.0;
-		result = myTree.evaluate(testVal, 0);
 		double expected = Math.sin(testVal);
-		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
+		assertEquals(new RGBColor(expected,expected,expected), myTree.evaluate(testVal, 0));
 
 		// x = -1, y = 0.75
 		testVal = -1.0;
-		result = myTree.evaluate(testVal, 0.75);
 		expected = Math.sin(testVal);
-		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
+		assertEquals(new RGBColor(expected,expected,expected), myTree.evaluate(testVal, 0.75));
 		
 		// x = 1.5, y = 0
 		testVal = 1.5;
-		result = myTree.evaluate(testVal, 0);
 		expected = Math.sin(testVal);
-		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
+		assertEquals(new RGBColor(expected,expected,expected), myTree.evaluate(testVal, 0));
 		
 		// x = -1.7, y = 0
 		testVal = -1.7;
-		result = myTree.evaluate(testVal, 0);
 		expected = Math.sin(testVal);
-		assertEquals(expected, result.getRed(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getGreen(), ERROR_TOLERANCE);
-		assertEquals(expected, result.getBlue(), ERROR_TOLERANCE);
+		assertEquals(new RGBColor(expected,expected,expected), myTree.evaluate(testVal, 0));
 	}
 
 	/**
@@ -114,28 +97,16 @@ public class SinTests {
 			
 
 			// y = -1
-			RGBColor r1 = myTree.evaluate(randXPos, -1.0);
-			assertEquals(expectedPos, r1.getRed(), ERROR_TOLERANCE);
-			assertEquals(expectedPos, r1.getGreen(), ERROR_TOLERANCE);
-			assertEquals(expectedPos, r1.getBlue(), ERROR_TOLERANCE);
+			assertEquals(new RGBColor(expectedPos,expectedPos,expectedPos), myTree.evaluate(randXPos, -1.0));
 			
 			// y = 0.75
-			RGBColor r2 = myTree.evaluate(randXNeg, 0.75);
-			assertEquals(expectedNeg, r2.getRed(), ERROR_TOLERANCE);
-			assertEquals(expectedNeg, r2.getGreen(), ERROR_TOLERANCE);
-			assertEquals(expectedNeg, r2.getBlue(), ERROR_TOLERANCE);
+			assertEquals(new RGBColor(expectedNeg,expectedNeg,expectedNeg), myTree.evaluate(randXNeg, 0.75));
 
 			// y = x [0,1]
-			RGBColor r3 = myTree.evaluate(randXPos, randXPos);
-			assertEquals(expectedPos, r3.getRed(), ERROR_TOLERANCE);
-			assertEquals(expectedPos, r3.getGreen(), ERROR_TOLERANCE);
-			assertEquals(expectedPos, r3.getBlue(), ERROR_TOLERANCE);
+			assertEquals(new RGBColor(expectedPos,expectedPos,expectedPos), myTree.evaluate(randXPos, randXPos));
 			
 			// y = x [-1,0]
-			RGBColor r4 = myTree.evaluate(randXNeg, randXNeg);
-			assertEquals(expectedNeg, r4.getRed(), ERROR_TOLERANCE);
-			assertEquals(expectedNeg, r4.getGreen(), ERROR_TOLERANCE);
-			assertEquals(expectedNeg, r4.getBlue(), ERROR_TOLERANCE);
+			assertEquals(new RGBColor(expectedNeg,expectedNeg,expectedNeg), myTree.evaluate(randXNeg, randXNeg));
 
 		}
 	}
