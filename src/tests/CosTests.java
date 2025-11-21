@@ -22,7 +22,7 @@ import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.CosToken;
 
 /**
- * Tests for the Tan function.
+ * Tests for the Cos function.
  * * @author Samuel Wizda
  */
 public class CosTests {
