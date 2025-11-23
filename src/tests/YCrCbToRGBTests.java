@@ -15,12 +15,18 @@ import picasso.parser.language.expressions.YCrCbToRGB;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
+import picasso.parser.language.expressions.operations.Addition;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.YCrCbToRGBToken;
 
+/**
+ * Tests the YCrCbToRGB function.
+ * 
+ * @author Emma Strickland
+ */
 class YCrCbToRGBTests {
 
 	private static ExpressionTreeGenerator parser;
@@ -91,8 +97,8 @@ class YCrCbToRGBTests {
 		ExpressionTreeNode e = parser.makeExpression("yCrCbToRGB( x )");
 		assertEquals(myTree, e);
 
-		// e = parser.makeExpression("ceil( x + y )");
-		 // assertEquals(new Ceil(new Addition(new X(), new Y())), e); // bring outside?
+		e = parser.makeExpression("yCrCbToRGB( x + y )");
+		assertEquals(new YCrCbToRGB(new Addition(new X(), new Y())), e);
 	}
 
 	@Test
@@ -111,8 +117,7 @@ class YCrCbToRGBTests {
 		assertNotEquals(myTree, diff);
 		assertNotEquals(diff, same);
 
-		// should have some more tests, e.g., that another unary function doesn't equal
-		// YCrCbToRGB
+		// should have some more tests, e.g., that another unary function doesn't equal YCrCbToRGB
 		
 	}
 

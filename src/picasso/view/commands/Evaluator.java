@@ -68,7 +68,7 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		String expr = expression;
-		String test = "yCrCbToRGB(x)";
+		String test = "atan(x)";
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		return expTreeGen.makeExpression(expr);
