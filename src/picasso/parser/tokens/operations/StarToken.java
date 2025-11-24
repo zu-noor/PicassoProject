@@ -13,7 +13,7 @@ public class StarToken extends CharToken implements OperationInterface {
 	}
 	/**
      * toString for testing purposes
-     * @return
+     * @return "*"
      * @see java.lang.Object#toString()
      */
     @Override
