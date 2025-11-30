@@ -70,4 +70,3 @@ public class Addition extends ExpressionTreeNode {
         return this.leftNode.toString() + " + " + this.rightNode.toString();
     }
 }
-
