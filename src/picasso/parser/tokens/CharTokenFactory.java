@@ -38,9 +38,8 @@ public class CharTokenFactory {
 		tokenList[CharConstants.STAR] = new StarToken();
 		tokenList[CharConstants.SLASH] = new SlashToken();
 		tokenList[CharConstants.MINUS] = new MinusToken();
-
-		// TODO: What other tokens should be in here?
-		// TODO: Need to create the associated Token classes too.
+		tokenList[CharConstants.CARET] = new CaretToken();
+		tokenList[CharConstants.MOD] = new ModToken();
 
 	}
 }
