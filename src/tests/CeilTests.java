@@ -21,6 +21,7 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.CeilToken;
+import picasso.parser.language.expressions.operations.Addition;
 
 /**
  * This tests the ceil function
@@ -79,8 +80,8 @@ class CeilTests {
 		ExpressionTreeNode e = parser.makeExpression("ceil( x )");
 		assertEquals(myTree, e);
 
-		// e = parser.makeExpression("ceil( x + y )");
-		 // assertEquals(new Ceil(new Addition(new X(), new Y())), e); // bring outside?
+		e = parser.makeExpression("ceil( x + y )");
+		assertEquals(new Ceil(new Addition(new X(), new Y())), e);
 	}
 
 	@Test
