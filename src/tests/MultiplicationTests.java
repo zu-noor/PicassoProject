@@ -67,5 +67,14 @@ public class MultiplicationTests {
         ExpressionTreeNode starDifferent = new Multiplication(new Y(), new X());
         assertNotEquals(times, starDifferent);
     }
+    @Test
+    public void testTokenizeBasicFunctionExpression() {
+        String expression = "x * y";
+        List<Token> tokens = tokenizer.parseTokens(expression);
+        
+        assertEquals(new IdentifierToken("x"), tokens.get(0));
+        assertEquals(new StarToken(), tokens.get(1));
+        assertEquals(new IdentifierToken("y"), tokens.get(2));
+    }
 }
     
