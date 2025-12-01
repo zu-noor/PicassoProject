@@ -7,9 +7,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
+ * Represents the mod sign token
  * 
  * @author Anh Nhu
- * Represents the Mod (%) sign token
  */
 public class ModToken extends CharToken implements OperationInterface {
 	public ModToken() {
