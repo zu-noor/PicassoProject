@@ -1,14 +1,14 @@
 package picasso.parser.tokens.operations;
 
 import picasso.parser.language.CharConstants;
-import picasso.parser.tokens.chars.CharToken;
 
 /**
  * Represents the slash sign token
  * 
+ * @author Emma Strickland edited for order of operations
  */
-public class SlashToken extends CharToken implements OperationInterface {
+public class SlashToken extends OperatorToken implements OperationInterface {
 	public SlashToken() {
-		super(CharConstants.SLASH);
+		super(CharConstants.SLASH, MULTIPLY_OR_DIVIDE);
 	}
 }

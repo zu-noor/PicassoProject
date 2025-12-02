@@ -30,6 +30,14 @@ public abstract class FunctionToken extends Token {
 	public boolean isFunction() {
 		return true;
 	}
+	
+	/**
+	 * @see picasso.parser.tokens.Token#isOperation()
+	 */
+	@Override
+	public boolean isOperator() {
+		return false;
+	}
 
 	/*
 	 * (non-Javadoc)

@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Stack;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
@@ -15,6 +14,8 @@ import picasso.parser.language.expressions.*;
 import picasso.parser.language.expressions.operations.Addition;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
+import picasso.parser.tokens.chars.LeftParenToken;
+import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.operations.*;
 
 /**
@@ -79,6 +80,7 @@ public class ExpressionTreeGeneratorTests {
 
 	@Test
 	public void arithmeticStackTests() {
+		
 		Stack<Token> stack = parser.infixToPostfix("x + y * x");
 
 		Stack<Token> expected = new Stack<>();
@@ -89,6 +91,47 @@ public class ExpressionTreeGeneratorTests {
 		expected.push(new PlusToken());
 
 		assertEquals(expected, stack);
+	}
+	
+	@Test
+	public void orderOfOperationTests() {
+		
+		// test 1: subtraction and modulo operators
+		Stack<Token> stack1 = parser.infixToPostfix("x - y % x");
+		
+		Stack<Token> expected = new Stack<>();
+		expected.push(new IdentifierToken("x"));
+		expected.push(new IdentifierToken("y"));
+		expected.push(new IdentifierToken("x"));
+		expected.push(new ModToken());
+		expected.push(new MinusToken());
+
+		assertEquals(expected, stack1);
+		
+		// test 2: parenthesis
+		Stack<Token> stack2 = parser.infixToPostfix("( x - y ) % y");
+		// postfix: % y ) ( 
+		
+		Stack<Token> expected2 = new Stack<>();
+		expected2.push(new IdentifierToken("x"));
+		expected2.push(new IdentifierToken("y"));
+		expected2.push(new MinusToken());
+		expected2.push(new LeftParenToken());
+		expected2.push(new RightParenToken());
+		expected2.push(new IdentifierToken("y"));
+		expected2.push(new ModToken());
+		
+
+		assertNotEquals(stack2, stack1); // parenthesis change the stack
+		assertEquals(expected2, stack2); // parenthesis stack is as expected
+		
+		// test 3: exponentiation and addition
+		
+		
+		// test 4: parenthesis and floor
+		
+		
+		// TODO test with multi-argument function with an input that contains arithmetic
 	}
 
 	@Test
