@@ -14,8 +14,7 @@ import picasso.parser.language.expressions.*;
 import picasso.parser.language.expressions.operations.Addition;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
-import picasso.parser.tokens.chars.LeftParenToken;
-import picasso.parser.tokens.chars.RightParenToken;
+import picasso.parser.tokens.functions.FloorToken;
 import picasso.parser.tokens.operations.*;
 
 /**
@@ -94,7 +93,7 @@ public class ExpressionTreeGeneratorTests {
 	}
 	
 	@Test
-	public void orderOfOperationTests() {
+	public void orderOfOperationsTests() {
 		
 		// test 1: subtraction and modulo operators
 		Stack<Token> stack1 = parser.infixToPostfix("x - y % x");
@@ -110,14 +109,13 @@ public class ExpressionTreeGeneratorTests {
 		
 		// test 2: parenthesis
 		Stack<Token> stack2 = parser.infixToPostfix("( x - y ) % y");
-		// postfix: % y ) ( 
+		// postfix: % y ( - y x )
 		
 		Stack<Token> expected2 = new Stack<>();
+		
 		expected2.push(new IdentifierToken("x"));
 		expected2.push(new IdentifierToken("y"));
 		expected2.push(new MinusToken());
-		expected2.push(new LeftParenToken());
-		expected2.push(new RightParenToken());
 		expected2.push(new IdentifierToken("y"));
 		expected2.push(new ModToken());
 		
@@ -126,12 +124,38 @@ public class ExpressionTreeGeneratorTests {
 		assertEquals(expected2, stack2); // parenthesis stack is as expected
 		
 		// test 3: exponentiation and addition
+		Stack<Token> stack3 = parser.infixToPostfix("x - y % x ^ x");
+		// postfix: - % ^ x x y x
+		
+		Stack<Token> expected3 = new Stack<>();
+		expected3.push(new IdentifierToken("x"));
+		expected3.push(new IdentifierToken("y"));
+		expected3.push(new IdentifierToken("x"));
+		expected3.push(new IdentifierToken("x"));
+		expected3.push(new CaretToken());
+		expected3.push(new ModToken());
+		expected3.push(new MinusToken());
+		
+		assertEquals(expected3, stack3);
+		
+		// test 4: floor function
+		Stack<Token> stack4 = parser.infixToPostfix("x + floor(y - x * y)");
+		// postfix: + floor - * y x y x
+		
+		Stack<Token> expected4 = new Stack<>();
+		expected4.push(new IdentifierToken("x"));
+		expected4.push(new IdentifierToken("y"));
+		expected4.push(new IdentifierToken("x"));
+		expected4.push(new IdentifierToken("y"));
+		expected4.push(new StarToken());
+		expected4.push(new MinusToken());
+		expected4.push(new FloorToken());
+		expected4.push(new PlusToken());
+		
+		assertEquals(expected4, stack4);
 		
 		
-		// test 4: parenthesis and floor
-		
-		
-		// TODO test with multi-argument function with an input that contains arithmetic
+		// TODO test with multi-argument function with an input that contains arithmetic - Emma
 	}
 
 	@Test
