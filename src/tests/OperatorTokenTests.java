@@ -17,6 +17,12 @@ import picasso.parser.tokens.operations.PlusToken;
 import picasso.parser.tokens.operations.SlashToken;
 import picasso.parser.tokens.operations.StarToken;
 
+/**
+ * Test suite that tests the OperatorToken class it's functionality for its child classes
+ * 
+ * @author Emma Strickland
+ */
+
 class OperatorTokenTests {
 	
 	private static List<Token> tokens;
