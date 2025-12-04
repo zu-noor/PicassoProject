@@ -1,10 +1,7 @@
-/**
- * 
- */
+
 package picasso.parser.language.expressions.operations;
 
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.RGBColor;
 
 /**
  * 
