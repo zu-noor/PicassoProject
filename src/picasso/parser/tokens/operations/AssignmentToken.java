@@ -10,21 +10,13 @@ import picasso.parser.tokens.chars.CharToken;
  * @author Zuhaira Noor
  */
 
-public class AssignmentToken extends CharToken implements OperationInterface {
+public class AssignmentToken extends OperatorToken implements OperationInterface {
 	
 	/**
 	 * Creates an AssignmentToken for the "=" character.
 	 */
 	public AssignmentToken() {
-		super(CharConstants.EQUAL);
-	}
-	
-	/**
-	 * Assignment = should have lowest precedence so it is last in postfix.
-	 */
-	@Override
-	public int getOrderOfOperation() {
-		return CONSTANT;
+		super(CharConstants.EQUAL, CONSTANT);
 	}
 	
 }
