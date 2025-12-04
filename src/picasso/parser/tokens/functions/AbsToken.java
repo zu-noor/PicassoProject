@@ -5,8 +5,8 @@ package picasso.parser.tokens.functions;
 
 /**
  *
- * @author Anh Nhu
  * Represents absolute function token
+ * @author Anh Nhu
  */
 public class AbsToken extends FunctionToken {
 

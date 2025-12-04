@@ -53,9 +53,11 @@ public class Input implements Command<Pixmap> {
                 dialog.dispose();
             } catch (ParseException pe) {
                 // invalid expression
+            	pe.printStackTrace();
                 JOptionPane.showMessageDialog(dialog,"Invalid expression!","Parse Error",JOptionPane.ERROR_MESSAGE);
                 // dialog stays open so user can fix expression
             } catch (RuntimeException ex) {
+            	ex.printStackTrace();
                 // any other unexpected runtime errors
                 JOptionPane.showMessageDialog(dialog,"Error while evaluating expression.","Evaluation Error",JOptionPane.ERROR_MESSAGE);
             }

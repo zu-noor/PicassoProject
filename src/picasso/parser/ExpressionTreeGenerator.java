@@ -155,6 +155,8 @@ public class ExpressionTreeGenerator {
 					postfixResult.push(operators.pop());
 				}
 
+			} else if (token instanceof StringToken) {
+				postfixResult.push(token);
 			} else {
 				System.out.println("ERROR: No match: " + token);
 			}
