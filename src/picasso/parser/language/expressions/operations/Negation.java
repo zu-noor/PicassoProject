@@ -38,10 +38,6 @@ public class Negation extends ExpressionTreeNode {
 	        }
 	        
 
-			if (o.getClass() != this.getClass()) {
-				return false;
-			}
-
 			Negation other = (Negation) o;
 
 			if (!this.param.equals(other.param)) {

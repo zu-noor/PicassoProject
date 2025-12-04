@@ -6,6 +6,12 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.operations.Negation;
 import picasso.parser.tokens.Token;
 
+/**
+ * Handles parsing of the negation operator.
+ * 
+ * @author Emma Strickland
+ */
+
 public class BangAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
