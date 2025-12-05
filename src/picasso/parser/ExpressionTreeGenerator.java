@@ -16,14 +16,9 @@ import picasso.parser.tokens.operations.*;
  * @author former student solution
  * @author Robert C. Duvall (added comments, exceptions)
  * @author Sara Sprenkle modified for Picasso
+ * @author Emma Strickland modified for order of operations
  */
 public class ExpressionTreeGenerator {
-
-	// TODO: Do these belong here?
-	private static final int CONSTANT = 0;
-	private static final int GROUPING = 1; // parentheses
-	private static final int ADD_OR_SUBTRACT = 2;
-	private static final int MULTIPLY_OR_DIVIDE = 3;
 
 	/**
 	 * Converts the given string into expression tree for easier manipulation.
@@ -154,9 +149,9 @@ public class ExpressionTreeGenerator {
 				if (operators.size() > 0 && operators.peek() instanceof FunctionToken) {
 					postfixResult.push(operators.pop());
 				}
-
 			} else if (token instanceof StringToken) {
 				postfixResult.push(token);
+				//System.out.println("Postfix: " + postfixResult);
 			} else {
 				System.out.println("ERROR: No match: " + token);
 			}
@@ -189,16 +184,12 @@ public class ExpressionTreeGenerator {
 	 */
 	private int orderOfOperation(Token token) {
 
-		// TODO: Need to finish with other operators.
-
-		// TODO: DISCUSS: Is it better to have a method in the OperatorToken
-		// class that gives the order of operation?
-
-		if (token instanceof PlusToken || token instanceof MinusToken)
-			return ADD_OR_SUBTRACT;
-		else if (token instanceof StarToken || token instanceof SlashToken)
-			return MULTIPLY_OR_DIVIDE;
-		else
-			return CONSTANT;
+		if (token instanceof OperationInterface) {
+			OperationInterface operator = (OperationInterface) token;
+			return operator.getOrderOfOperation();
+		}
+		
+		return OperationInterface.CONSTANT;
+		
 	}
 }

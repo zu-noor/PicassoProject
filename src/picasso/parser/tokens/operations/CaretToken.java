@@ -1,19 +1,16 @@
-/**
- * 
- */
 package picasso.parser.tokens.operations;
 
 import picasso.parser.language.CharConstants;
-import picasso.parser.tokens.chars.CharToken;
 
 /**
+ * Represents the caret sign token
  * 
  * @author Anh Nhu
- * Represents the Caret (exponentiate ^) sign token
+ * @autor Emma Strickland edited for order of operations
  */
-public class CaretToken extends CharToken implements OperationInterface {
+public class CaretToken extends OperatorToken implements OperationInterface {
 	public CaretToken() {
-		super(CharConstants.CARET);
+		super(CharConstants.CARET, EXPONENT);
 	}
 
 }

@@ -37,7 +37,7 @@ public class ImageWrap extends ExpressionTreeNode {
 		double xWrapped = Wrap.wrapChannel(resultX.getRed());
 		double yWrapped = Wrap.wrapChannel(resultY.getRed());
 		
-		return imgNode.evaluate(xWrapped, yWrapped);
+		return imgNode.evaluate(yWrapped, xWrapped);
 	}
 
 }

@@ -79,6 +79,7 @@ public class Input implements Command<Pixmap> {
                     evaluator.setExpression(expr);
 
                 } catch (ParseException pe) {
+                	pe.printStackTrace();
                     JOptionPane.showMessageDialog(dialog,"Invalid expression!","Parse Error",JOptionPane.ERROR_MESSAGE);
                 }
             }

@@ -18,6 +18,12 @@ import picasso.parser.tokens.Token;
  */
 public class ImageWrapAnalyzer implements SemanticAnalyzerInterface {
 	
+	/**
+	 * 
+	 * @param tokens
+	 * @return ImageWrap object for given parameters
+	 * @see picasso.parser.SemanticAnalyzerInterface#generateExpressionTree(java.util.Stack)
+	 */
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		tokens.pop();

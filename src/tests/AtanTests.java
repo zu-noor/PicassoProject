@@ -23,6 +23,10 @@ import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.AtanToken;
 import picasso.parser.tokens.functions.YCrCbToRGBToken;
 
+/**
+ * Tests for Atan semantic analysis, tokens, and general operation
+ * @author Emma Strickland
+ */
 class AtanTests {
 
 	private static ExpressionTreeGenerator parser;

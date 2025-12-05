@@ -37,7 +37,8 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 
 		// TODO : What should we do if we don't recognize the identifier?
 		// Is that an error? Or, could there a valid reason?
-		return null;
+		// We will treat this as a parse error because it means user tried to put in a variable without anything assigned to it.
+		throw new ParseException("Unrecognized identifier: " + id);
 	}
 
 }

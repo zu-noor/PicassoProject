@@ -102,5 +102,10 @@ public class ColorToken extends Token {
 	public boolean isFunction() {
 		return false;
 	}
+	
+	@Override
+	public boolean isOperator() {
+		return false;
+	}
 
 }
