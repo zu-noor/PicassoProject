@@ -41,6 +41,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.CARET] = new CaretToken();
 		tokenList[CharConstants.MOD] = new ModToken();
 		tokenList[CharConstants.EQUAL] = new AssignmentToken();
+		tokenList[CharConstants.QUOTE] = new QuoteToken();
 
 	}
 }

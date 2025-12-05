@@ -38,7 +38,7 @@ public class Wrap extends UnaryFunction {
      * Wrap value into range [-1, 1]
 	*/
 
-	 private double wrapChannel(double v) {
+	 public static double wrapChannel(double v) {
 		 // L is the length of the interval (2.0 for [-1, 1])
 		 double L = 2.0;  
 		 // check if the number is in range
