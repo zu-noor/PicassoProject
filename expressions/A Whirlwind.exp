@@ -1,0 +1,2 @@
+// Whirlwind
+sin(atan(y/x) + (x*x + y*y))

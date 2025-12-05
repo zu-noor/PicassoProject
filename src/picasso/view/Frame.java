@@ -53,10 +53,10 @@ public class Frame extends JFrame {
 		exprField.addActionListener(e -> {
 			evalCommand.execute(canvas.getPixmap());
 		});
-		
-		// add buttons
+
 		commands.add("Evaluate", evalCommand);
-		commands.add("Open", new Reader());
+		Reader reader = new Reader(eval);
+		commands.add("Open", reader);
 		commands.add("Save", new Writer());
 
 		// add our container to Frame and show it
