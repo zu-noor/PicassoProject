@@ -17,7 +17,7 @@ public class ImageWrap extends ExpressionTreeNode {
 	/**
 	 * Create a imageWrap expression tree that takes two parameters
 	 * 
-	 * @param param the expression to find sin of
+	 * @param Image imgNode, left expression, right expression
 	 */
 	public ImageWrap(Image imgNode, ExpressionTreeNode leftNode, ExpressionTreeNode rightNode) {
 		this.xNode = leftNode;
