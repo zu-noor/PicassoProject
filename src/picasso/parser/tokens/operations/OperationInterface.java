@@ -13,6 +13,7 @@ public interface OperationInterface {
 	static final int ADD_OR_SUBTRACT = 2;
 	static final int MULTIPLY_OR_DIVIDE = 3;
 	static final int EXPONENT = 4;
+	static final int NEGATE = 5;
 	
 	/**
 	 * Retrieves the order of operations (one of the above variables)

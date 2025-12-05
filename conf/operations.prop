@@ -4,5 +4,6 @@
 /=Slash
 %=Mod
 ^=Caret
+\!=Bang
 !=Negate
 =Assignment
