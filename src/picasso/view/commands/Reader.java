@@ -11,6 +11,8 @@ import picasso.util.FileCommand;
 /**
  * Open the chosen image file or expression file and display it in the Pixmap target.
  * Supports image files (JPG, PNG, etc.) and expression files (.exp).
+ * 
+ * @author Anh Nhu
  */
 public class Reader extends FileCommand<Pixmap> {
 
