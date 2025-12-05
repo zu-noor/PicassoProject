@@ -1,0 +1,2 @@
+// Wrap Smear
+wrap(imageWrap("Smear.png",x^y,y+y))
