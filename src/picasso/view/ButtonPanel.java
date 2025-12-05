@@ -4,16 +4,18 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JPanel;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 
 import picasso.model.Pixmap;
 import picasso.util.Command;
 import picasso.util.NamedCommand;
+import picasso.parser.ParseException;
 
 /**
  * The collection of commands represented as buttons that apply to the active
  * image.
  * 
- * @author Robert C Duvall
+ * @author Ayman Chowdhury
  */
 @SuppressWarnings("serial")
 public class ButtonPanel extends JPanel {
@@ -36,15 +38,23 @@ public class ButtonPanel extends JPanel {
 	 * @param action     the action associated with the new button
 	 */
 	public void add(String buttonText, final Command<Pixmap> action) {
-		JButton button = new JButton(buttonText);
-		button.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				action.execute(myView.getPixmap());
-				myView.refresh();
-			}
-		});
-		add(button);
-	}
+        JButton button = new JButton(buttonText);
+        button.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    action.execute(myView.getPixmap());
+                    myView.refresh();
+                }
+				catch (ParseException ex) {
+                    JOptionPane.showMessageDialog(ButtonPanel.this, 
+                        ex.getMessage(), 
+                        "Parser Error", 
+                        JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+        add(button);
+    }
 
 	/**
 	 * Add the given Command as a button. The button's text will be the given

@@ -5,3 +5,5 @@
 %=Mod
 ^=Caret
 \!=Bang
+!=Negate
+=Assignment

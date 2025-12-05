@@ -149,7 +149,9 @@ public class ExpressionTreeGenerator {
 				if (operators.size() > 0 && operators.peek() instanceof FunctionToken) {
 					postfixResult.push(operators.pop());
 				}
-
+			} else if (token instanceof StringToken) {
+				postfixResult.push(token);
+				//System.out.println("Postfix: " + postfixResult);
 			} else {
 				System.out.println("ERROR: No match: " + token);
 			}
