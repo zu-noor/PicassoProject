@@ -33,6 +33,11 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface{
 		IdentifierToken idToken = (IdentifierToken) possibleIdentifier;
 		String varName = idToken.getName();
 		
+		//prevent reassignment of x and y
+		if (varName.equals("x") || varName.equals("y")) {
+		    throw new ParseException("Cannot assign a new value to " + varName);
+		}
+		
 		//map RHS expression to LHS idToken
 		IdentifierAnalyzer.idToExpression.put(varName, rightHandSide);
 		
