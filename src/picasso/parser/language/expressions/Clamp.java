@@ -37,7 +37,7 @@ public class Clamp extends UnaryFunction {
 	/**
      * Clamps value into range [-1, 1]
      */
-    private double clampChannel(double v) {
+    public static double clampChannel(double v) {
         if (v < -1) {
             return -1;}
         if (v > 1) {
