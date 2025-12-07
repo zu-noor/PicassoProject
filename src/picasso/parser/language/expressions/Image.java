@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.io.File;
 
+
 import picasso.model.Pixmap;
 import picasso.parser.language.ExpressionTreeNode;
 
@@ -24,7 +25,7 @@ public class Image extends ExpressionTreeNode {
 	 */
 	public Image(String name) {
 		this.name = name;
-		this.myPix = new Pixmap("images\\"+name);
+		this.myPix = new Pixmap("images"+File.separator+name);
 		//System.out.println(this.myPix.getName());
 	}
 
