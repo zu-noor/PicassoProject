@@ -3,7 +3,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the ImageWrap binary function in the Picasso language.
+ * Represents the ImageWrap function in the Picasso language.
  * 
  * @author Samuel Wizda
  */
@@ -15,7 +15,7 @@ public class ImageWrap extends ExpressionTreeNode {
 	
 	
 	/**
-	 * Create a imageWrap expression tree that takes two parameters
+	 * Create a imageWrap expression tree that takes three parameters
 	 * 
 	 * @param Image imgNode, left expression, right expression
 	 */
