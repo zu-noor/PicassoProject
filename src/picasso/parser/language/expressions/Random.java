@@ -37,4 +37,14 @@ public class Random extends ExpressionTreeNode {
         return randColor;
     }
     
+	/**
+	 * Returns the string representation of the function as "Random()"
+	 * 
+	 * @see java.lang.Object#toString()
+	 */
+	@Override
+	public String toString() {
+		return "Random()";
+	}
+    
 }
