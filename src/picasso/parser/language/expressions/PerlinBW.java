@@ -8,10 +8,7 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Emma Strickland
  */
-public class PerlinBW extends ExpressionTreeNode {
-	
-	ExpressionTreeNode exp1;
-	ExpressionTreeNode exp2;
+public class PerlinBW extends BinaryFunction {
 	
 	/**
 	 * Create a PerlinBW expression tree that takes two parameters
@@ -20,8 +17,7 @@ public class PerlinBW extends ExpressionTreeNode {
 	 * @param right expression
 	 */
 	public PerlinBW(ExpressionTreeNode exp1, ExpressionTreeNode exp2) {
-		this.exp1 = exp1;
-		this.exp2 = exp2;
+		super(exp1,  exp2);
 	}
 	
 	/**

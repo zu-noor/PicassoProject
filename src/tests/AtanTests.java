@@ -12,6 +12,7 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.RGBColor;
+import picasso.parser.language.expressions.Tan;
 import picasso.parser.language.expressions.Atan;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
@@ -21,7 +22,6 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.AtanToken;
-import picasso.parser.tokens.functions.YCrCbToRGBToken;
 
 /**
  * Tests for Atan semantic analysis, tokens, and general operation
@@ -104,12 +104,14 @@ class AtanTests {
     public void testEquals() {
         ExpressionTreeNode same = new Atan(new X());
         ExpressionTreeNode diff = new Atan(new Y());
+        ExpressionTreeNode tan = new Tan(new X());
 
         assertEquals(myTree, myTree);
         assertEquals(same, myTree);
 
         assertNotEquals(myTree, diff);
         assertNotEquals(diff, same);
+        assertNotEquals(myTree,tan);
     }
 
     @Test

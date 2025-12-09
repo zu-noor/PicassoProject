@@ -9,24 +9,20 @@ import picasso.parser.language.ExpressionTreeNode;
  * @author Emma Strickland
  */
 
-public class PerlinColor extends ExpressionTreeNode {
-
-	ExpressionTreeNode exp1;
-	ExpressionTreeNode exp2;
+public class PerlinColor extends BinaryFunction {
 	
 	/**
-	 * Create a PerlinBW expression tree that takes two parameters
+	 * Create a PerlinColor expression tree that takes two parameters
 	 * 
 	 * @param left expression
 	 * @param right expression
 	 */
 	public PerlinColor(ExpressionTreeNode exp1, ExpressionTreeNode exp2) {
-		this.exp1 = exp1;
-		this.exp2 = exp2;
+		super(exp1, exp2);
 	}
 	
 	/**
-	 * Evaluates the perlinBW color values at a given pixel coordinate.
+	 * Evaluates the perlinColor color values at a given pixel coordinate.
 	 * @return the color from evaluating the perlinBW calculation of the expression's parameter 
 	 */
 	@Override
