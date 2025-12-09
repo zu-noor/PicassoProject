@@ -20,7 +20,15 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface{
 		tokens.pop();
 		
 		//Right-hand side expression tree
-		ExpressionTreeNode rightHandSide = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
+		if (tokens.isEmpty()) {
+			throw new ParseException("Assignment is missing an expression on the right-hand side.");
+		}
+		ExpressionTreeNode rightHandSide;
+        try {
+            rightHandSide = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
+        } catch (ParseException e) {
+            throw new ParseException("Invalid or incomplete expression on the right-hand side of assignment.");
+        }
 		
 		//Left hand-side identifier
 		if (tokens.isEmpty()) {
