@@ -19,10 +19,18 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface{
 		//AssignmentToken popped from top of stack
 		tokens.pop();
 		
+		//Left hand-side identifier removed and stored
+		if (tokens.size() == 1) {
+			throw new ParseException("Assignment is missing a variable on the left-hand side.");
+		}
+		Token possibleIdentifier = tokens.get(0);
+		tokens.remove(0);
+		
 		//Right-hand side expression tree
 		if (tokens.isEmpty()) {
 			throw new ParseException("Assignment is missing an expression on the right-hand side.");
 		}
+		
 		ExpressionTreeNode rightHandSide;
         try {
             rightHandSide = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
@@ -30,11 +38,7 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface{
             throw new ParseException("Invalid or incomplete expression on the right-hand side of assignment.");
         }
 		
-		//Left hand-side identifier
-		if (tokens.isEmpty()) {
-			throw new ParseException("Assignment is missing a variable on the left-hand side.");
-		}
-		Token possibleIdentifier = tokens.pop();
+        //Left-hand side mapping
 		if (!(possibleIdentifier instanceof IdentifierToken)) {
 			throw new ParseException("Left-hand side of assignment must be a variable name.");
 		}
