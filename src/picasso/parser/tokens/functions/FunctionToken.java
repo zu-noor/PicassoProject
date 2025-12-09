@@ -51,7 +51,5 @@ public abstract class FunctionToken extends Token {
 		}
 		return obj.getClass().equals(this.getClass());
 	}
-	
-	
 
 }
