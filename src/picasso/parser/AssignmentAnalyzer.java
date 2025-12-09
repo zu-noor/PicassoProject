@@ -39,7 +39,7 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface{
 		}
 		
 		//map RHS expression to LHS idToken
-		IdentifierAnalyzer.idToExpression.put(varName, rightHandSide);
+		IdentifierAnalyzer.setExpression(varName, rightHandSide);
 		
 		return rightHandSide;
 	}
