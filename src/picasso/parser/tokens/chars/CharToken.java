@@ -18,7 +18,7 @@ import picasso.parser.tokens.Token;
  */
 public class CharToken extends Token {
 
-	protected final int myValue;
+	private final int myValue;
 
 	/**
 	 * Represents the given single-character token
