@@ -45,4 +45,5 @@ of the image as a default input. When the user adds the new dimensions, the imag
 regenerated for the new size. If the new size is larger than the default, it will increase the size of the 
 window. If the user doesn't enter a new value for the width or height, the size will remain the same. If the
 user enters a size that is smaller than the window, the portion of the window not used by the new image size 
-will be black.
+will be black. If the user does not enter anything for width or height, the program will generate a new pop-up
+window that states that the dimensions must be integers and that the size is invalid.
