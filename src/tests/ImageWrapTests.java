@@ -11,23 +11,14 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Ceil;
-import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.Image;
 import picasso.parser.language.expressions.ImageWrap;
-import picasso.parser.language.expressions.RGBColor;
-import picasso.parser.language.expressions.X;
-import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.StringToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
-import picasso.parser.tokens.chars.QuoteToken;
-import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.CeilToken;
 import picasso.parser.tokens.functions.ImageWrapToken;
-import picasso.parser.language.expressions.operations.Addition;
 
 /**
  * This tests the imageWrap function
@@ -57,19 +48,33 @@ class ImageWrapTests {
 	}
 
 	@Test
+	public void defaultExpression() {
+		wrapper = new ImageWrap(new Image("PinkSmoke.png"),parser.makeExpression("x"),parser.makeExpression("y"));
+		ExpressionTreeNode unclipped = parser.makeExpression("\"PinkSmoke.png\"");
+		for (double x = -1; x<1; x+=0.1) {
+			for (double y = -1; y<1; y+=0.1) {
+				assertEquals(wrapper.evaluate(x, y).getRed(), unclipped.evaluate(y, x).getRed(),0.1);
+				assertEquals(wrapper.evaluate(x, y).getGreen(), unclipped.evaluate(y, x).getGreen(),0.1);
+				assertEquals(wrapper.evaluate(x, y).getBlue(), unclipped.evaluate(y, x).getBlue(),0.1);
+				//each point should have the same RGB value when the given expressions are "x" and "y".
+			}
+		}
+	}
+	
+	@Test
 	public void testImageWrapEvaluation() {
 
 		// some straightforward tests
 		wrapper = new ImageWrap(new Image("Vortex.jpg"),parser.makeExpression("x+x"),parser.makeExpression("y"));
-		assertEquals(1, wrapper.evaluate(-1, 0).getRed(),0.1);
-		assertEquals(1, wrapper.evaluate(-1, 0).getBlue(),0.1);
-		assertEquals(1, wrapper.evaluate(-1, 0).getGreen(),0.1);
-		assertEquals(1, wrapper.evaluate(1, 0).getRed(),0.1);
-		assertEquals(1, wrapper.evaluate(1, 0).getGreen(),0.1);
-		assertEquals(1, wrapper.evaluate(1, 0).getBlue(),0.1);
-		assertEquals(1, wrapper.evaluate(0, 1).getRed(),0.1);
-		assertEquals(1, wrapper.evaluate(0, 1).getGreen(),0.1);
-		assertEquals(1, wrapper.evaluate(0, 1).getBlue(),0.1);
+		assertEquals(1, wrapper.evaluate(-1, 0).getRed(),0.01);
+		assertEquals(1, wrapper.evaluate(-1, 0).getBlue(),0.01);
+		assertEquals(1, wrapper.evaluate(-1, 0).getGreen(),0.01);
+		assertEquals(1, wrapper.evaluate(1, 0).getRed(),0.01);
+		assertEquals(1, wrapper.evaluate(1, 0).getGreen(),0.01);
+		assertEquals(1, wrapper.evaluate(1, 0).getBlue(),0.01);
+		assertEquals(1, wrapper.evaluate(0, 1).getRed(),0.01);
+		assertEquals(1, wrapper.evaluate(0, 1).getGreen(),0.01);
+		assertEquals(1, wrapper.evaluate(0, 1).getBlue(),0.01);
 		assertTrue(0.2 < wrapper.evaluate(-0.3, 0).getBlue());
 		assertTrue(0.5 < wrapper.evaluate(0.4, 0).getRed());
 		assertTrue(0.5 < wrapper.evaluate(0.4, 0).getGreen());

@@ -9,6 +9,7 @@ import picasso.model.Pixmap;
 import picasso.util.ThreadedCommand;
 import picasso.util.Command;
 import picasso.view.commands.*;
+import picasso.parser.language.RandomExprGenerator;
 
 /**
  * Main container for the Picasso application
@@ -53,7 +54,15 @@ public class Frame extends JFrame {
 		exprField.addActionListener(e -> {
 			evalCommand.execute(canvas.getPixmap());
 		});
+		
+		// random-expression generator
+		RandomExprGenerator randGen = new RandomExprGenerator(8);
 
+		// add Random command to generate and evaluate a random expression
+		RandomExpression randCommand = new RandomExpression(eval, exprField, randGen);
+
+		// buttons
+		commands.add("Random", randCommand);
 		commands.add("Evaluate", evalCommand);
 		Reader reader = new Reader(eval);
 		commands.add("Open", reader);
