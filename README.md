@@ -36,7 +36,7 @@ This code base originated as a project in a course at Duke University.  The prof
 
 ## Extensions
 
-1. Resize feature in the GUI:
+1) Resize feature in the GUI:
 
 This feature allows users to change the size of the image displayed as a result of evaluating the expression.
 When the application is run, the user can click the "resize" button in the upper panel of the pop-up window.
@@ -47,3 +47,11 @@ window. If the user doesn't enter a new value for the width or height, the size 
 user enters a size that is smaller than the window, the portion of the window not used by the new image size 
 will be black. If the user does not enter anything for width or height, the program will generate a new pop-up
 window that states that the dimensions must be integers and that the size is invalid.
+
+2) Random Expression Generator:
+
+This extension adds a feature that automatically generates random Picasso expressions for the user. When the application is running, the user can click the “Random” button in the button panel to produce a new, randomly generated expression, which is immediately inserted into the text field and evaluated on the spot. The user can also edit this generated expression in the text field afterward, allowing them to modify or build upon the randomized structure before re-evaluating it.
+
+The generator creates expressions by randomly combining supported Picasso functions, operators, constants, and variables using a depth-bounded recursive algorithm. A minimum depth of 3 is enforced so that early expressions cannot terminate too soon, ensuring that generated images are sufficiently non-trivial, while a maximum depth of 8 (can be increased or decreased in Frame.java) prevents expressions from becoming too large to evaluate efficiently. To ensure that the results are visually interesting rather than flat or monochromatic, the generator applies several weighting adjustments: functions such as sin, cos, and atan appear more frequently because they tend to produce smooth variation across the canvas, while flattening functions like clamp, wrap, log, and exp appear less frequently. Binary operators are selected uniformly, and leaf nodes (constants and colors) are biased toward including x and y so that the resulting image changes across the screen. Image-based functions may also occasionally appear.
+
+This extension uses the LanguageTracker helper class, which obtains information about the Picasso language. LanguageTracker reads and categorizes all supported functions, operators, and available image files in the Picasso project. By organizing them into groups such as unary functions, binary operators, multi-argument functions, and no-argument functions, the random generator automatically adapts to the current language configuration without requiring manual updates when new features are added.
