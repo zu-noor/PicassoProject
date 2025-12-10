@@ -33,7 +33,7 @@ public class Random extends ExpressionTreeNode {
      * @return a single randomly generated RGBColor (not dependent on x and y)
      */
     @Override
-    public RGBColor evaluate(double x, double y) {
+    public RGBColor evaluate(double x, double y, double t) {
         return randColor;
     }
     

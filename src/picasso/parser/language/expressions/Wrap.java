@@ -27,8 +27,8 @@ public class Wrap extends UnaryFunction {
 	 * @return the color from evaluating the wrap of the expression's parameter
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y) {
-		RGBColor result = param.evaluate(x, y);
+	public RGBColor evaluate(double x, double y, double t) {
+		RGBColor result = param.evaluate(x, y, t);
 		return new RGBColor(wrapChannel(result.getRed()), 
 				wrapChannel(result.getGreen()), 
 				wrapChannel(result.getBlue())

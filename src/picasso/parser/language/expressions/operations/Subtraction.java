@@ -34,11 +34,11 @@ public class Subtraction extends ExpressionTreeNode {
 	 * @see picasso.parser.language.ExpressionTreeNode#evaluate(double, double)
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y) {
+	public RGBColor evaluate(double x, double y, double t) {
 		//in the future, have this as a call in an intermediate child class called "OperationTreeNode"\
 		// which this class would extend rather than ExpressionTreeNode directly
-		RGBColor resultLeft = leftNode.evaluate(x, y);
-		RGBColor resultRight = rightNode.evaluate(x,y);
+		RGBColor resultLeft = leftNode.evaluate(x, y, t);
+		RGBColor resultRight = rightNode.evaluate(x,y,t);
 		double red = resultLeft.getRed() - resultRight.getRed();
 		double green = resultLeft.getGreen() - resultRight.getGreen();
 		double blue = resultLeft.getBlue() - resultRight.getBlue();

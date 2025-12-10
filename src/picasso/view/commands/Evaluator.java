@@ -13,11 +13,18 @@ import picasso.util.Command;
  * 
  * @author Robert C Duvall
  * @author Sara Sprenkle
+ * @author Anh Nhu update time animation
  */
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
 	private String expression;
+	private double time = 0; // new: we set time parameter for animation
+	
+	// Add animation controller to update time
+    public void setTime(double t) {
+    	this.time = t;
+    }
 	
     /**
      * Allow other commands to change which expression is evaluated.
@@ -29,7 +36,6 @@ public class Evaluator implements Command<Pixmap> {
             this.expression = newExpression.trim();
         }
     }
-	
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -43,7 +49,7 @@ public class Evaluator implements Command<Pixmap> {
 			double evalY = imageToDomainScale(imageY, size.height);
 			for (int imageX = 0; imageX < size.width; imageX++) {
 				double evalX = imageToDomainScale(imageX, size.width);
-				Color pixelColor = expr.evaluate(evalX, evalY).toJavaColor();
+				Color pixelColor = expr.evaluate(evalX, evalY, time).toJavaColor();
 				target.setColor(imageX, imageY, pixelColor);
 			}
 		}
