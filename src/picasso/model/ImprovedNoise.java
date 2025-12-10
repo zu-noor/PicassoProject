@@ -5,8 +5,14 @@ package picasso.model;
  * 
  * This code implements algorithm described in corresponding SIGGRAPH 2002
  * paper.
+ * 
+ * @author Emma Strickland edited for 2D Perlin
  */
 public final class ImprovedNoise {
+	static public double noise(double x, double y) {
+		return noise(x, y, 0.0);
+	}
+	
 	static public double noise(double x, double y, double z) {
 		int X = (int) Math.floor(x) & 255, // FIND UNIT CUBE THAT
 		Y = (int) Math.floor(y) & 255, // CONTAINS POINT.
