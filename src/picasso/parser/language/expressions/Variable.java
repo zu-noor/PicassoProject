@@ -7,7 +7,7 @@ import picasso.parser.language.ExpressionTreeNode;
  * Represents a variable
  * 
  * @author Sara Sprenkle
- *
+ * @author Zuhaira Noor (modification)
  */
 public class Variable extends ExpressionTreeNode {
 

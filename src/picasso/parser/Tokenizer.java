@@ -38,6 +38,9 @@ public class Tokenizer {
 	 * @return the list of Picasso tokens (in order) in the string
 	 */
 	public List<Token> parseTokens(String s) {
+		
+		//accounts for resize not requiring an expression
+		if (s == null) return new ArrayList<Token>();
 
 		// - is seen as a numeric character. If we try to parse, e.g., x-y,
 		// it is seen as one string "x-y". See StreamTokenizer documentation about

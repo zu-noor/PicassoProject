@@ -222,4 +222,52 @@ public class AssignmentTests {
                 () -> parser.makeExpression("unknownVar + x"),
                 "Using an unassigned identifier should throw ParseException");
     }
+
+    /**
+     * "a = x +"
+     * Invalid or incomplete expression on RHS.
+     */
+    @Test
+    public void testInvalidRightHandSideExpression() {
+        ParseException ex = assertThrows(ParseException.class, () -> parser.makeExpression("a = x +"));
+        assertTrue(ex.getMessage().contains("Invalid or incomplete expression on the right-hand side of assignment."));
+    }
+
+    /**
+     * "= x"
+     * Assignment missing a variable on the LHS.
+     */
+    @Test
+    public void testMissingLeftHandSideVariable() {
+        ParseException ex = assertThrows(ParseException.class, () -> parser.makeExpression("= x"));
+        assertTrue(ex.getMessage().contains("Assignment is missing a variable on the left-hand side."));
+    }
+
+    /**
+     * "1 = x"
+     * LHS is not an IdentifierToken.
+     */
+    @Test
+    public void testLeftHandSideMustBeIdentifier() {
+        ParseException ex = assertThrows(ParseException.class, () -> parser.makeExpression("1 = x"));
+        assertTrue(ex.getMessage().contains("Left-hand side of assignment must be a variable name."));
+    }
+
+    /**
+     * Prevent reassignment of x.
+     */
+    @Test
+    public void testCannotAssignToX() {
+        ParseException ex = assertThrows(ParseException.class, () -> parser.makeExpression("x = y"));
+        assertTrue(ex.getMessage().contains("Cannot assign a new value to x"));
+    }
+
+    /**
+     * Prevent reassignment of y.
+     */
+    @Test
+    public void testCannotAssignToY() {
+        ParseException ex = assertThrows(ParseException.class, () -> parser.makeExpression("y = x"));
+        assertTrue(ex.getMessage().contains("Cannot assign a new value to y"));
+    }
 }

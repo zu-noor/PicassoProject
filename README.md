@@ -34,8 +34,6 @@ To run Picasso, run `picasso.Main`
 
 This code base originated as a project in a course at Duke University.  The professors realized that the code could be designed better and refactored.  This code base has some code leftover from the original version.
 
-## Extensions
-
 1) Resize feature in the GUI:
 
 This feature allows users to change the size of the image displayed as a result of evaluating the expression.
@@ -60,3 +58,11 @@ This extension uses the LanguageTracker helper class, which obtains information 
 This extension adds time-based animation by building in a new variable t, representing a time parameter that changes continuously during animation. All expression nodes were updated to accept an additional t argument in their evaluate method, allowing any expression containing t—such as sin(x+t) or rgb(x, y, t)—to evolve smoothly over time. The Evaluator was modified to store and pass this time value when computing pixel colors. Expression without t will still behave exactly like before.
 
 A new Animate button was added to the GUI, which runs a background thread that loops t forward and backward, re-evaluating and repainting the canvas at each step. This helps animation become smooth without freezing the interface.Users just need to click the button to enable dynamic visual effects (movement, color shifting, ...).
+
+4) History Sidebar:
+
+This extension improves usability by adding a dedicated history panel to the right side of the application window. 
+* **Automatic Tracking:** Every expression evaluated by the user is automatically added to the top of the history list.
+* **Recall:** Users can double-click any entry in the history list to instantly load that expression back into the input field for re-evaluation or editing.
+* **Favorites:** Users can select an expression and click the "Toggle Favorite" button. Favorited expressions are visually marked with a star (★), allowing users to easily keep track of their best generated images.
+## Extensions

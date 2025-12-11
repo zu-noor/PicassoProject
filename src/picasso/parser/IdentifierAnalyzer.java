@@ -20,7 +20,7 @@ import picasso.parser.tokens.Token;
  */
 public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 
-	public static Map<String, ExpressionTreeNode> idToExpression = new HashMap<String, ExpressionTreeNode>();
+	private static Map<String, ExpressionTreeNode> idToExpression = new HashMap<String, ExpressionTreeNode>();
 
 	static {
 		// We always have x and y defined.
@@ -29,6 +29,20 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		idToExpression.put("t", new T());
 
 	}
+	
+    /** 
+     * Maps a variable name to an expression. 
+     */
+    public static void setExpression(String name, ExpressionTreeNode expr) {
+        idToExpression.put(name, expr);
+    }
+	
+    /** 
+     * Looks up the expression mapped to a variable name. 
+     */
+    public static ExpressionTreeNode getExpression(String name) {
+        return idToExpression.get(name);
+    }
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {

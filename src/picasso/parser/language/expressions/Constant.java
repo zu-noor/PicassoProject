@@ -15,12 +15,9 @@ public class Constant extends ExpressionTreeNode {
 	/**
 	 * Creates a new Constant object that represents the given value
 	 * 
-	 * @param d must be in range [-1, 1]
+	 * @param d can be any real number
 	 */
 	public Constant(double d) {
-		if (d < -1 || d > 1) {
-			throw new IllegalArgumentException("Constant must be in range [-1, 1]");
-		}
 		value = d;
 	}
 
