@@ -38,35 +38,6 @@ public class Frame extends JFrame {
 
 		HistoryPanel historyPanel = new HistoryPanel(exprField);
 
-		Evaluator eval = new Evaluator();
-        ThreadedCommand<Pixmap> threadedEval = new ThreadedCommand<Pixmap>(canvas, eval);
-
-		Command<Pixmap> evalCommand = new Command<Pixmap>() {
-            @Override
-            public void execute(Pixmap target) {
-                String expr = exprField.getText().trim();
-                if (expr.isEmpty()) return;
-                
-                eval.setExpression(expr);
-                threadedEval.execute(target);
-                
-                historyPanel.addExpression(expr);
-            }
-        };
-
-		exprField.addActionListener(e -> {
-            evalCommand.execute(canvas.getPixmap());
-        });
-
-		commands.add("Evaluate", evalCommand);
-        commands.add("Open", new Reader());
-        commands.add("Save", new Writer());
-		
-		// text field
-		JTextField exprField = new JTextField(20);
-		commands.add(exprField);
-		
-		
 		// set up evaluation functionality
 		Evaluator eval = new Evaluator();
 		ThreadedCommand<Pixmap> threadedEval = new ThreadedCommand<Pixmap>(canvas, eval);
@@ -139,8 +110,6 @@ public class Frame extends JFrame {
 		commands.add("Resize", resizeCommand);
 		
 		Reader reader = new Reader(eval);
-		Animate animate = new Animate(eval, canvas);
-		commands.add("Animate", animate);
 		commands.add("Open", reader);
 		commands.add("Save", new Writer());
 
