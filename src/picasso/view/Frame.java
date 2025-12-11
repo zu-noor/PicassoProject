@@ -112,6 +112,8 @@ public class Frame extends JFrame {
 		Reader reader = new Reader(eval);
 		commands.add("Open", reader);
 		commands.add("Save", new Writer());
+		Animate animate = new Animate(eval, canvas);
+		commands.add("Animate", animate);
 
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
