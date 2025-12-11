@@ -35,6 +35,7 @@ public class Frame extends JFrame {
 		JTextField exprField = new JTextField(20);
 		commands.add(exprField);
 		
+		
 		// set up evaluation functionality
 		Evaluator eval = new Evaluator();
 		ThreadedCommand<Pixmap> threadedEval = new ThreadedCommand<Pixmap>(canvas, eval);
@@ -64,6 +65,48 @@ public class Frame extends JFrame {
 		// buttons
 		commands.add("Random", randCommand);
 		commands.add("Evaluate", evalCommand);
+		
+		// Resize
+		Command<Pixmap> resizeCommand = new Command<Pixmap>() {
+			@Override
+			public void execute(Pixmap target) {
+				// default size
+				int currentW = target.getSize().width;
+				int currentH = target.getSize().height;
+				
+				String widthString = javax.swing.JOptionPane.showInputDialog(
+                        Frame.this, "New width:", currentW);
+                if (widthString == null) {
+                	return;
+                }
+               
+                String heightString = javax.swing.JOptionPane.showInputDialog(Frame.this,
+                		"New height:", currentH);
+                if (heightString == null) {
+                	return;
+                }
+                
+                try {
+                    int w = Integer.parseInt(widthString.trim());
+                    int h = Integer.parseInt(heightString.trim());
+                    if (w <= 0 || h <= 0) return;
+                
+                	// resize
+                	target.setSize(w, h);
+                	threadedEval.execute(target);
+
+                } catch (NumberFormatException ex) {
+                	javax.swing.JOptionPane.showMessageDialog(
+                			Frame.this,
+                			"Width and height must be integers.",
+                			"Invalid size",
+                			javax.swing.JOptionPane.ERROR_MESSAGE);
+                }
+			}
+		};
+		
+		commands.add("Resize", resizeCommand);
+		
 		Reader reader = new Reader(eval);
 		commands.add("Open", reader);
 		commands.add("Save", new Writer());
