@@ -25,7 +25,7 @@ public class HistoryPanel extends JPanel {
         this.setPreferredSize(new Dimension(300, 600)); // Width of 300px
         
         // Title
-        JLabel title = new JLabel("  History (Double-click to loads to field)");
+        JLabel title = new JLabel("  History (Double-click loads to field)");
         this.add(title, BorderLayout.NORTH);
 
         // List Setup
