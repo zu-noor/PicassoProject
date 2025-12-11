@@ -14,13 +14,10 @@ public class X extends ExpressionTreeNode {
 	/**
 	 * Returns the color represented by x. The value of y doesn't matter.
 	 */
-	
-	// new: support time animation
 	@Override
-    public RGBColor evaluate(double x, double y, double t) {
-        return new RGBColor(x, x, x); 
-	    }
-
+	public RGBColor evaluate(double x, double y) {
+		return new RGBColor(x, x, x);
+	}
 
 	/*
 	 * (non-Javadoc)

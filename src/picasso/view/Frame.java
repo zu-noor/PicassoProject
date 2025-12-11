@@ -139,8 +139,6 @@ public class Frame extends JFrame {
 		commands.add("Resize", resizeCommand);
 		
 		Reader reader = new Reader(eval);
-		Animate animate = new Animate(eval, canvas);
-		commands.add("Animate", animate);
 		commands.add("Open", reader);
 		commands.add("Save", new Writer());
 

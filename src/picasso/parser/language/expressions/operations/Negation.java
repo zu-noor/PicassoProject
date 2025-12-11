@@ -63,8 +63,8 @@ public class Negation extends ExpressionTreeNode {
 		 * * @return the color from evaluating the negation of the expression's parameter
 		 */
 		@Override
-		public RGBColor evaluate(double x, double y, double t) {
-			RGBColor result = param.evaluate(x, y, t);
+		public RGBColor evaluate(double x, double y) {
+			RGBColor result = param.evaluate(x, y);
 			
 			double red = -1 * result.getRed();
 			double green = -1 * result.getGreen();

@@ -37,7 +37,7 @@ public class Image extends ExpressionTreeNode {
 	 * @see picasso.parser.language.ExpressionTreeNode#evaluate(double, double)
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y, double t) {
+	public RGBColor evaluate(double x, double y) {
 		Dimension size = myPix.getSize();
 		//(...+1)/2*[frameSize] and then limit before the frameSize max.
 		int w = (int) ((x+1)/2*size.getWidth());

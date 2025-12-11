@@ -26,8 +26,8 @@ public class Abs extends UnaryFunction {
 	 * @return the color from evaluating the absolute of the expression's parameter
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y, double t) {
-		RGBColor result = param.evaluate(x, y, t);
+	public RGBColor evaluate(double x, double y) {
+		RGBColor result = param.evaluate(x, y);
 		double red = Math.abs(result.getRed());
 		double green = Math.abs(result.getGreen());
 		double blue = Math.abs(result.getBlue());
