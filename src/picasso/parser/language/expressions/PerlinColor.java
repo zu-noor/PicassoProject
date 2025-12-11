@@ -26,9 +26,9 @@ public class PerlinColor extends BinaryFunction {
 	 * @return the color from evaluating the perlinBW calculation of the expression's parameter 
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y) {
-		RGBColor exp1Colors = exp1.evaluate(x, y);
-		RGBColor exp2Colors = exp2.evaluate(x, y);
+	public RGBColor evaluate(double x, double y, double t) {
+		RGBColor exp1Colors = exp1.evaluate(x, y, t);
+		RGBColor exp2Colors = exp2.evaluate(x, y, t);
 		
 		double red1 = exp1Colors.getRed();
 		double red2 = exp2Colors.getRed();

@@ -43,7 +43,7 @@ public class Constant extends ExpressionTreeNode {
 	 * not affected by the values of x and y.
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y) {
+	public RGBColor evaluate(double x, double y, double t) {
 		return new RGBColor(value, value, value);
 	}
 

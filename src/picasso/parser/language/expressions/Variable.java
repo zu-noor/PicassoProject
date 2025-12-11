@@ -18,10 +18,8 @@ public class Variable extends ExpressionTreeNode {
 	}
 
 	@Override
-	public RGBColor evaluate(double x, double y) {
-		ExpressionTreeNode expr = IdentifierAnalyzer.getExpression(getName());
-	    RGBColor result = expr.evaluate(x, y);
-
+	public RGBColor evaluate(double x, double y, double t) {
+		RGBColor result = IdentifierAnalyzer.idToExpression.get(getName()).evaluate(x,y,t);
 		return result;
 	}
 

@@ -26,8 +26,8 @@ public class Exp extends UnaryFunction {
 	 * @return the color from evaluating e to the power of the parameter
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y) {
-		RGBColor result = param.evaluate(x, y);
+	public RGBColor evaluate(double x, double y, double t) {
+		RGBColor result = param.evaluate(x, y, t);
 		double red = Math.exp(result.getRed());
 		double green = Math.exp(result.getGreen());
 		double blue = Math.exp(result.getBlue());

@@ -166,7 +166,7 @@ public class RGBColor extends ExpressionTreeNode {
 	 * @see picasso.parser.language.ExpressionTreeNode#evaluate(double, double)
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y) {
+	public RGBColor evaluate(double x, double y, double t) {
 		return this;
 	}
 }

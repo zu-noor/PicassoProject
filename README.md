@@ -54,7 +54,12 @@ The generator creates expressions by randomly combining supported Picasso functi
 
 This extension uses the LanguageTracker helper class, which obtains information about the Picasso language. LanguageTracker reads and categorizes all supported functions, operators, and available image files in the Picasso project. By organizing them into groups such as unary functions, binary operators, multi-argument functions, and no-argument functions, the random generator automatically adapts to the current language configuration without requiring manual updates when new features are added.
 
-3) History Sidebar:
+3) Animation of Expressions Over Time
+This extension adds time-based animation by building in a new variable t, representing a time parameter that changes continuously during animation. All expression nodes were updated to accept an additional t argument in their evaluate method, allowing any expression containing t—such as sin(x+t) or rgb(x, y, t)—to evolve smoothly over time. The Evaluator was modified to store and pass this time value when computing pixel colors. Expression without t will still behave exactly like before.
+
+A new Animate button was added to the GUI, which runs a background thread that loops t forward and backward, re-evaluating and repainting the canvas at each step. This helps animation become smooth without freezing the interface.Users just need to click the button to enable dynamic visual effects (movement, color shifting, ...).
+
+4) History Sidebar:
 
 This extension improves usability by adding a dedicated history panel to the right side of the application window. 
 * **Automatic Tracking:** Every expression evaluated by the user is automatically added to the top of the history list.

@@ -23,7 +23,11 @@ public abstract class ExpressionTreeNode implements EvaluatableExpression {
 	 * @return the result of evaluating the expression for the given values of x and
 	 *         y
 	 */
-	public abstract RGBColor evaluate(double x, double y);
+	public abstract RGBColor evaluate(double x, double y, double t);
+	
+    public RGBColor evaluate(double x, double y) {
+    	return evaluate(x,y,0);
+    }
 
 	static protected Map<ExpressionTreeNode, Object> gelementsToValue = new TreeMap<ExpressionTreeNode, Object>();
 }
