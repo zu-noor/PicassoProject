@@ -24,8 +24,8 @@ public class Sin extends UnaryFunction {
 	 * @return the color from evaluating the sine of the expression's parameter 
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y, double t) {
-		RGBColor result = param.evaluate(x, y, t);
+	public RGBColor evaluate(double x, double y) {
+		RGBColor result = param.evaluate(x, y);
 		double red = Math.sin(result.getRed());
 		double green = Math.sin(result.getGreen());
 		double blue = Math.sin(result.getBlue());
