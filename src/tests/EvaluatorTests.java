@@ -67,6 +67,5 @@ public class EvaluatorTests {
 		}
 	}
 
-	// TODO: More tests of evaluation
 
 }

@@ -22,10 +22,10 @@ public class HistoryPanel extends JPanel {
     public HistoryPanel(JTextField field) {
         this.inputField = field;
         this.setLayout(new BorderLayout());
-        this.setPreferredSize(new Dimension(200, 600)); // Width of 200px
+        this.setPreferredSize(new Dimension(300, 600)); // Width of 300px
         
         // Title
-        JLabel title = new JLabel("  History (Double-click to load)");
+        JLabel title = new JLabel("  History (Double-click loads to field)");
         this.add(title, BorderLayout.NORTH);
 
         // List Setup
@@ -39,6 +39,7 @@ public class HistoryPanel extends JPanel {
                     HistoryEntry selected = historyList.getSelectedValue();
                     if (selected != null) {
                         inputField.setText(selected.getExpression());
+                        
                     }
                 }
             }

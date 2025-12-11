@@ -98,13 +98,9 @@ public class TokenizerTest {
 	public void testTokenizeCombinedFunctionExpression() {
 		String expression = "perlinColor(floor(x), y)";
 		tokens = tokenizer.parseTokens(expression);
-		// TODO: Check the tokens...
 
 		expression = "sin(perlinColor(x, y))";
 		tokens = tokenizer.parseTokens(expression);
-		// TODO: Check the tokens...
 	}
-
-	// TODO: Test arithmetic (rather than function-based) expressions ...
 
 }

@@ -154,8 +154,6 @@ public class ExpressionTreeGeneratorTests {
 		
 		assertEquals(expected4, stack4);
 		
-		
-		// TODO test with multi-argument function with an input that contains arithmetic - Emma
 	}
 
 	@Test
