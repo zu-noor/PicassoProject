@@ -51,6 +51,7 @@ public class Frame extends JFrame {
 				}
 				eval.setExpression(expr);
 				threadedEval.execute(target);
+				historyPanel.addExpression(expr);
 			}
 		};
 		
