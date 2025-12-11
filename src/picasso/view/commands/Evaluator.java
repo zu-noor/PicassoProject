@@ -37,6 +37,8 @@ public class Evaluator implements Command<Pixmap> {
 	public void execute(Pixmap target) {
 		// create the expression to evaluate just once
 		ExpressionTreeNode expr = createExpression();
+		//accounts for resize not needing an expression ran
+		if (expr!=null) {
 		// evaluate it for each pixel
 		Dimension size = target.getSize();
 		for (int imageY = 0; imageY < size.height; imageY++) {
@@ -46,6 +48,7 @@ public class Evaluator implements Command<Pixmap> {
 				Color pixelColor = expr.evaluate(evalX, evalY).toJavaColor();
 				target.setColor(imageX, imageY, pixelColor);
 			}
+		}
 		}
 	}
 
