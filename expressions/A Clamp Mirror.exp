@@ -1,0 +1,2 @@
+// Clamp Mirror
+clamp(imageWrap("Mirror.png",x,y+y^1+y*x+x))

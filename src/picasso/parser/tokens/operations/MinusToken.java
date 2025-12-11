@@ -1,14 +1,14 @@
 package picasso.parser.tokens.operations;
 
 import picasso.parser.language.CharConstants;
-import picasso.parser.tokens.chars.CharToken;
 
 /**
  * Represents the minus sign token
  * 
+ * @author Emma Strickland edited for order of operations
  */
-public class MinusToken extends CharToken implements OperationInterface {
+public class MinusToken extends OperatorToken implements OperationInterface {
 	public MinusToken() {
-		super(CharConstants.MINUS);
+		super(CharConstants.MINUS, ADD_OR_SUBTRACT);
 	}
 }

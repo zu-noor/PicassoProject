@@ -61,7 +61,7 @@ public class Canvas extends JPanel {
 
 	public void paintComponent(Graphics pen) {
 		super.paintComponent(pen);
-		myPixmap.paint(pen);
+		myPixmap.paint(pen, getSize());
 	}
 
 	public void setSize(Dimension size) {

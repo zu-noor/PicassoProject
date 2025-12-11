@@ -1,0 +1,2 @@
+// Flying Carpet
+wrap("flyingcarpet.jpg")+ceil(x)+floor(y)

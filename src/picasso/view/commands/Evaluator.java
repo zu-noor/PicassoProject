@@ -17,16 +17,16 @@ import picasso.util.Command;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
-	public static String expression;
+	private String expression;
 	
     /**
-     * Allow other commands (like Input) to change which expression is evaluated.
+     * Allow other commands to change which expression is evaluated.
      *
      * @param newExpression the new expression string; ignored if null/blank
      */
     public void setExpression(String newExpression) {
         if (newExpression != null && !newExpression.trim().isEmpty()) {
-            Evaluator.expression = newExpression.trim();
+            this.expression = newExpression.trim();
         }
     }
 	
@@ -68,7 +68,6 @@ public class Evaluator implements Command<Pixmap> {
 		// objects directly (as in the commented statement below).
 
 		String expr = expression;
-		String test = "atan(x)";
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		return expTreeGen.makeExpression(expr);

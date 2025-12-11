@@ -46,5 +46,12 @@ public abstract class Token {
 	 * @return true iff this Token represents a function
 	 */
 	public abstract boolean isFunction();
+	
+	/**
+	 * Returns true if this token represents an operator, false otherwise
+	 * 
+	 * @return true iff this Token represents an operator
+	 */
+	public abstract boolean isOperator();
 
 }

@@ -1,0 +1,2 @@
+// Log Oil
+log(imageWrap("Oil.png",x+x+x,y*y))

@@ -1,23 +1,14 @@
 package picasso.parser.tokens.operations;
 
 import picasso.parser.language.CharConstants;
-import picasso.parser.tokens.chars.CharToken;
 
 /**
  * Represents the star sign token
  * 
+ * @author Emma Strickland edited for order of operations
  */
-public class StarToken extends CharToken implements OperationInterface {
+public class StarToken extends OperatorToken implements OperationInterface {
 	public StarToken() {
-		super(CharConstants.STAR);
+		super(CharConstants.STAR, MULTIPLY_OR_DIVIDE);
 	}
-	/**
-     * toString for testing purposes
-     * @return "*"
-     * @see java.lang.Object#toString()
-     */
-    @Override
-    public String toString() {
-        return "*";
-    }
 }

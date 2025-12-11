@@ -1,12 +1,13 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents a variable
  * 
  * @author Sara Sprenkle
- *
+ * @author Zuhaira Noor (modification)
  */
 public class Variable extends ExpressionTreeNode {
 
@@ -18,9 +19,10 @@ public class Variable extends ExpressionTreeNode {
 
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		// TODO Auto-generated method stub
-		// Should be set to some value using assignment.
-		return null;
+		ExpressionTreeNode expr = IdentifierAnalyzer.getExpression(getName());
+	    RGBColor result = expr.evaluate(x, y);
+
+		return result;
 	}
 
 	public String getName() {
