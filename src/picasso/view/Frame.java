@@ -13,7 +13,9 @@ import picasso.parser.language.RandomExprGenerator;
 
 /**
  * Main container for the Picasso application
+ * Includes History Extension
  *
+ * @author Ayman Chowdhury
  * @author Robert Duvall (rcd@cs.duke.edu)
  * @author Zuhaira Noor (modifications)
  * 
@@ -30,6 +32,35 @@ public class Frame extends JFrame {
 
 		// top panel
 		ButtonPanel commands = new ButtonPanel(canvas);
+
+		JTextField exprField = new JTextField(20);
+        commands.add(exprField);
+
+		HistoryPanel historyPanel = new HistoryPanel(exprField);
+
+		Evaluator eval = new Evaluator();
+        ThreadedCommand<Pixmap> threadedEval = new ThreadedCommand<Pixmap>(canvas, eval);
+
+		Command<Pixmap> evalCommand = new Command<Pixmap>() {
+            @Override
+            public void execute(Pixmap target) {
+                String expr = exprField.getText().trim();
+                if (expr.isEmpty()) return;
+                
+                eval.setExpression(expr);
+                threadedEval.execute(target);
+                
+                historyPanel.addExpression(expr);
+            }
+        };
+
+		exprField.addActionListener(e -> {
+            evalCommand.execute(canvas.getPixmap());
+        });
+
+		commands.add("Evaluate", evalCommand);
+        commands.add("Open", new Reader());
+        commands.add("Save", new Writer());
 		
 		// text field
 		JTextField exprField = new JTextField(20);
@@ -113,7 +144,9 @@ public class Frame extends JFrame {
 
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
-		getContentPane().add(commands, BorderLayout.NORTH);
-		pack();
+        getContentPane().add(commands, BorderLayout.NORTH);
+        getContentPane().add(historyPanel, BorderLayout.EAST);
+        
+        pack();
 	}
 }
