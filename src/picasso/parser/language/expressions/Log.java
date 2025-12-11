@@ -22,8 +22,8 @@ public class Log extends UnaryFunction {
 	 * * @return the color from evaluating the log of the expression's parameter
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y, double t) {
-		RGBColor result = param.evaluate(x, y, t);
+	public RGBColor evaluate(double x, double y) {
+		RGBColor result = param.evaluate(x, y);
 		
 		// Apply Math.tan to each component (red, green, blue)
 		double red = Math.log(result.getRed());

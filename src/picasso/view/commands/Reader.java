@@ -26,46 +26,36 @@ public class Reader extends FileCommand<Pixmap> {
     @Override
     public void execute(Pixmap target) {
         String fileName = getFileName();
-        if (fileName == null) {
-        	return;
-        }
-        // If ends with .exp
-        if (fileName.endsWith(".exp")) {
+        if (fileName != null) {
+        	// Read the expression from the file without StringBuilder
             String expressionText = readExpressionFromFile(fileName);
-            if (expressionText != null) {
+           if (expressionText != null) {
             	evaluator.setExpression(expressionText);
                 evaluator.execute(target); // generate image in Pixmap 
                 // System.out.println(expressionText);
-            }
+
+                }
             else {
-            	System.err.println("Expression file is unreadable");
+            	// Regular image file
+                target.read(fileName);
             }
         }
-        else {
-        	// Regular image file
-            target.read(fileName);
-        }
-     }
-    
+    }
+
     /**
      * Reads the content of an expression file as a single string.
      */
     private String readExpressionFromFile(String fileName) {
-    	String lastExpression = null;
-    
+    	
         try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
             String line;
+            String result = "";
             while ((line = reader.readLine()) != null) {
-            	line = line.trim();
-            	if (line.startsWith("//") && line.isEmpty()) {
-            		continue;
+            	if (!line.startsWith("//") && !line.isEmpty()) {
+            		result = line;
             	}
-            	lastExpression = line;
             }
-            return lastExpression;
-            
-            
-            
+            return result;
         } catch (IOException e) {
             e.printStackTrace();
             return null;

@@ -31,9 +31,9 @@ public class ImageWrap extends ExpressionTreeNode {
 	 * @return the color from evaluating the sine of the expression's parameter 
 	 */
 	@Override
-	public RGBColor evaluate(double x, double y, double t) {
-		RGBColor resultX = xNode.evaluate(x, y, t);
-		RGBColor resultY = yNode.evaluate(x, y, t);
+	public RGBColor evaluate(double x, double y) {
+		RGBColor resultX = xNode.evaluate(x, y);
+		RGBColor resultY = yNode.evaluate(x, y);
 		double xWrapped = Wrap.wrapChannel(resultX.getRed());
 		double yWrapped = Wrap.wrapChannel(resultY.getRed());
 		
