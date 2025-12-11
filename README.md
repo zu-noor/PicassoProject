@@ -33,3 +33,10 @@ To run Picasso, run `picasso.Main`
 ## Code Base History
 
 This code base originated as a project in a course at Duke University.  The professors realized that the code could be designed better and refactored.  This code base has some code leftover from the original version.
+
+3) History Sidebar:
+
+This extension improves usability by adding a dedicated history panel to the right side of the application window. 
+* **Automatic Tracking:** Every expression evaluated by the user is automatically added to the top of the history list.
+* **Recall:** Users can double-click any entry in the history list to instantly load that expression back into the input field for re-evaluation or editing.
+* **Favorites:** Users can select an expression and click the "Toggle Favorite" button. Favorited expressions are visually marked with a star (★), allowing users to easily keep track of their best generated images.
