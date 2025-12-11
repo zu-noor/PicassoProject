@@ -33,6 +33,7 @@ public class BuiltinFunctionsReader {
 	/**
 	 * Read the functions from the functions config file
 	 */
+	@SuppressWarnings("resource")
 	private static void readFunctionsFromFile() {
 		functionsList = new ArrayList<String>();
 		Scanner reader;
@@ -40,8 +41,7 @@ public class BuiltinFunctionsReader {
 			reader = new Scanner(new File(FUNCTIONS_CONF_FILE));
 		} catch (FileNotFoundException e1) {
 			e1.printStackTrace();
-			// TODO: should pass the error up so that the user knows what the
-			// problem is.
+			System.out.println(e1);
 			return;
 		}
 		while (reader.hasNextLine()) {
